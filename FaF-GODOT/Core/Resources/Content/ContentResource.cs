@@ -7,6 +7,7 @@ public partial class ContentResource : Resource
 {
     public Identifier Identifier;
 
+    public ModResource DeclarationMod;
     public string FilePath;
     public string DirectoryPath => FilePath.GetBaseDir();
 

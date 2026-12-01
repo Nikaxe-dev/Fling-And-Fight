@@ -26,10 +26,10 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
 {
     public WorldResource LoadingWorld { get; set; }
 
-    private Dictionary<string, (string declarationFile, List<string> mergeFiles, List<string> overwriteFiles)> definitionsData = [];
-    private List<(Identifier identifier, JsonObject compiledJson, string declarationFilePath)> compiledJsonData = [];
+    private Dictionary<string, (string declarationFile, List<string> mergeFiles, List<string> overwriteFiles, ModResource declarationMod)> definitionsData = [];
+    private List<(Identifier identifier, JsonObject compiledJson, string declarationFilePath, ModResource declarationMod)> compiledJsonData = [];
 
-    private void DiscoverFilesRecursive(FolderInstance registryFolder, string namespaceID)
+    private void DiscoverFilesRecursive(FolderInstance registryFolder, string namespaceID, ModResource mod)
     {
         foreach (FSInstance item in registryFolder)
         {
@@ -39,8 +39,8 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
                 {
                     Identifier identifier = new(namespaceID, file.Name);
 
-                    if (!definitionsData.TryGetValue(identifier.ToString(), out (string declarationFile, List<string> mergeFiles, List<string> overwriteFiles) data))
-                        data = (null, [], []);
+                    if (!definitionsData.TryGetValue(identifier.ToString(), out (string declarationFile, List<string> mergeFiles, List<string> overwriteFiles, ModResource mod) data))
+                        data = (null, [], [], mod);
 
                     if (file.HasExtension("merge"))
                         data.mergeFiles.Add(file.Path);
@@ -52,7 +52,7 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
                     definitionsData[identifier.ToString()] = data;
                 }
             } else if (item is FolderInstance folder)
-                DiscoverFilesRecursive(folder, namespaceID);
+                DiscoverFilesRecursive(folder, namespaceID, mod);
         }
     }
 
@@ -83,14 +83,14 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
             foreach (string overwriteFile in data.overwriteFiles)
                 json = FileInstance.OpenOrError(overwriteFile).AsJsonNode<JsonObject>();
             
-            compiledJsonData.Add((Identifier.Parse(identifierText), json, data.declarationFile));
+            compiledJsonData.Add((Identifier.Parse(identifierText), json, data.declarationFile, data.declarationMod));
         }
     }
 
     private void LoadDefinitions()
     {
         // yooooo c# tuples are so cool
-        foreach (var (identifier, compiledJson, declarationFilePath) in compiledJsonData)
+        foreach (var (identifier, compiledJson, declarationFilePath, declarationMod) in compiledJsonData)
         {
             // stuck on .NET 8.0 so I cant just JsonExtension.Load()
             // look for `public static LoadFile()` in JsonExtension
@@ -99,6 +99,7 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
             
             ResourceType newItem = (ResourceType)loadMethod.Invoke(null, [compiledJson, identifier.ToString()]);
             newItem.FilePath = declarationFilePath;
+            newItem.DeclarationMod = declarationMod;
 
             Game.RegistryHolder.AddToRegistry(includeNamespace ? identifier : new(identifier.Path), newItem);
         }
@@ -110,7 +111,7 @@ public abstract partial class RegistryPopulatorModExtension<ResourceType, JsonEx
         if (registryFolder == null)
             return;
         
-        DiscoverFilesRecursive(registryFolder, namespaceID);
+        DiscoverFilesRecursive(registryFolder, namespaceID, mod);
     }
 
     public void StoppedLoadingMods()
