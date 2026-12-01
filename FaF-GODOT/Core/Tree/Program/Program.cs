@@ -182,7 +182,7 @@ public partial class Program : Node, INodeLoader<ProgramService>
 
         if (IsServerAvailable())
         {
-            string worldID = GetArgument("world");
+            string worldID = GetArgumentOrNull("world");
 
             if (IsDedicatedServer())
             {
