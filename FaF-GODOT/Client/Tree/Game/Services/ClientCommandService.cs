@@ -10,6 +10,10 @@ public partial class ClientCommandService : CommandService, IClientObject
     public override void ExecuteCommand(string command)
     {
         base.ExecuteCommand(command);
+
+        if (!Client.NetworkService.IsNetworkConnected)
+            OnLog("[color=red]A server connection is required for commands. You are not currently connected to a server.");
+
         RpcId(1, CommandService.MethodName.TransmitCommand, command);
     }
 
