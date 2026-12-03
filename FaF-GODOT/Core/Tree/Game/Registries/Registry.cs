@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using FaF.Core.Resources;
 using FaF.Core.Tree.Game.Nodes;
@@ -21,7 +22,7 @@ public interface IRegistry
     
 }
 
-public abstract partial class Registry<T> : GameInstanceAccessor, IRegistry
+public abstract partial class Registry<T> : GameInstanceAccessor, IRegistry, IEnumerable
 {
     public abstract bool Exists(Identifier identifier);
     public abstract T GetItem(Identifier identifier);
@@ -40,4 +41,7 @@ public abstract partial class Registry<T> : GameInstanceAccessor, IRegistry
         => GetIdentifiers().Contains(identifier);
 
     public virtual void Register(Identifier identifier, T item) {}
+
+    public IEnumerator GetEnumerator()
+        => GetItems().GetEnumerator();
 }

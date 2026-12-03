@@ -1,12 +1,10 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using FaF.Core.Resources;
 using FaF.Core.Resources.Content;
 
 namespace FaF.Core.Tree.Game.Registries;
 
-public abstract partial class NativeRegistry<T> : Registry<T>, IEnumerable
+public abstract partial class NativeRegistry<T> : Registry<T>
 {
     private readonly Dictionary<Identifier, T> Items = [];
 
@@ -33,7 +31,4 @@ public abstract partial class NativeRegistry<T> : Registry<T>, IEnumerable
 
     public override bool Exists(Identifier identifier)
         => Items.ContainsKey(identifier);
-
-    public IEnumerator GetEnumerator()
-        => Items.Values.GetEnumerator();
 }
