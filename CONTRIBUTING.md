@@ -54,28 +54,34 @@ Pull requests **must** fit within the goals of the project specified in this doc
 
 ## Commits
 
-Commits in this repository follow a certain structure to make the creation of changelogs easier to write & the contents of a commit easier to see from just the summary.
+As of 04/12/2026 this repository has switches to [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/#summary), formatted like so:
+It is unlikely for your PR to get merged if you do not follow this.
 
-It is unlikely for your PR to get implemented if you do not follow this.
+```
+<type>(<scope>): <description>
+```
 
-The format used for commit summaries is as follows:
+For breaking changes append `!` before the colon.
 
-`[optional_feature]:[optional_second_feature]/[type]:[optional_second_type]/[progress]: [summary]`
+Examples:
 
-Only put the progress if it isn't complete.
+```
+feat(modding): mod order
+build(csharp): migrate to 10.0
+chore(assets): migrate to openraster
+```
 
-#### Commit Types:
-* fix
-* chore
-* docs
-* feat
-* refactor
-* rewrite
-* tiny-edit
-
-#### Progress types:
-* progress
-* preparations
+We use the following types:
+- feat
+- fix
+- chore
+- docs
+- refactor
+- test
+- tweak
+- style
+- perf
+- build
 
 # Code documentation
 
