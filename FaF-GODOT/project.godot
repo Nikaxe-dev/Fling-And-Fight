@@ -33,10 +33,6 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Fling And Fight"
 
-[editor]
-
-run/main_run_args="--world=new_sedes"
-
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/discord-rpc-gd/plugin.cfg", "res://addons/godot-polyliner/plugin.cfg")
