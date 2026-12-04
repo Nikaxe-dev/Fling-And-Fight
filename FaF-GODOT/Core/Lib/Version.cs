@@ -40,8 +40,8 @@ public struct Version()
     }
 
     /// <summary>
-    /// Requirements are formmated as for example: <br/>
-    /// >=1.0.5 <2.0.0|>=0.5.0 <=0.6.0 <br/>
+    /// Example formatting: <br/>
+    /// >=1.0.5 &lt;2.0.0|&gt;=0.5.0 &lt;=0.6.0 <br/>
     /// This meaning either between 1.0.5 and 2.0.0 or between 0.5.0 and 0.6.0. <br/>
     /// OR is last in the order of operations.
     /// </summary>
