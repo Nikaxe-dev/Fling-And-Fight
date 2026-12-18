@@ -4,7 +4,7 @@
 
 ---
 
-**FaF is an archived project. This means it will not longer have any progress and is only kept public for archival purposes. You can read about the project more below OR join my discord for all of the history of the game. The below is a copy of the announcement in the discord.**
+**FaF is an archived project. This means it will no longer have any progress and is only kept public for archival purposes. You can read about the project more below OR join my discord for all of the history of the game. The below is a copy of the announcement in the discord.**
 
 **Note: for the latest development version of FaF before the archival, look in the `rewrite-environmrnt-split` branch.**
 
